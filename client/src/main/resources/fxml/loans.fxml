@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.fahad.knowledge.client.ui.loans.LoansController">
+    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Status:"/>
+        <ComboBox fx:id="statusCombo" onAction="#onRefresh"/>
+        <Button text="Refresh" onAction="#onRefresh"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Label text="Book ID"/>
+        <TextField fx:id="bookIdField" prefWidth="80"/>
+        <Label text="Member ID"/>
+        <TextField fx:id="memberIdField" prefWidth="80"/>
+        <Button text="Issue" onAction="#onIssue" defaultButton="true"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idCol" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="bookCol" text="Book" prefWidth="280"/>
+            <TableColumn fx:id="memberCol" text="Member" prefWidth="200"/>
+            <TableColumn fx:id="dueCol" text="Due Date" prefWidth="120"/>
+            <TableColumn fx:id="statusCol" text="Status" prefWidth="110"/>
+            <TableColumn fx:id="renewCol" text="Renewals" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Return" onAction="#onReturn"/>
+        <Button text="Renew" onAction="#onRenew"/>
+        <Button text="Mark Lost" onAction="#onLost"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusLabel" style="-fx-text-fill: #7f8c8d;"/>
+    </HBox>
+</VBox>

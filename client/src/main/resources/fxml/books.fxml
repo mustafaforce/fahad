@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.fahad.knowledge.client.ui.books.BooksController">
+    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search title, author, ISBN…" prefWidth="280" onAction="#onSearch"/>
+        <ComboBox fx:id="categoryFilter" prefWidth="200"/>
+        <CheckBox fx:id="availableOnlyCheck" text="Available only"/>
+        <Button text="Search" onAction="#onSearch" defaultButton="true"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button fx:id="newButton" text="+ New" onAction="#onNew"/>
+        <Button fx:id="editButton" text="Edit" onAction="#onEdit"/>
+        <Button fx:id="deleteButton" text="Delete" onAction="#onDelete"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="isbnCol" text="ISBN" prefWidth="120"/>
+            <TableColumn fx:id="titleCol" text="Title" prefWidth="280"/>
+            <TableColumn fx:id="authorCol" text="Author" prefWidth="180"/>
+            <TableColumn fx:id="categoryCol" text="Category" prefWidth="140"/>
+            <TableColumn fx:id="totalCol" text="Total" prefWidth="70"/>
+            <TableColumn fx:id="availCol" text="Available" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="statusLabel" style="-fx-text-fill: #7f8c8d;"/>
+</VBox>

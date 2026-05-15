@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: fahads-knowledge
+  datasource:
+    url: jdbc:mysql://localhost:3306/library_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: "1-8"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:ZmFoYWQta25vd2xlZGdlLXNlY3JldC1jaGFuZ2UtdGhpcy1pbi1wcm9kdWN0aW9uLWl0LW11c3QtYmUtNjQtYnl0ZXM=}
+    expiration-ms: 86400000
+    refresh-expiration-ms: 604800000
+  library:
+    loan-period-days: 14
+    max-books-student: 3
+    max-books-faculty: 6
+    max-books-guest: 1
+    fine-per-day: 5.00
+    max-renewals: 2
+
+logging:
+  level:
+    com.fahad.knowledge: DEBUG
+    org.springframework.security: INFO
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

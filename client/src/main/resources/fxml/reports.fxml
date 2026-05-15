@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="14" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.fahad.knowledge.client.ui.reports.ReportsController">
+    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Reports">
+            <font><Font name="System Bold" size="18"/></font>
+        </Label>
+        <Button text="Refresh" onAction="#onRefresh"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusLabel" style="-fx-text-fill: #7f8c8d;"/>
+    </HBox>
+
+    <Label text="📈 Top issued books">
+        <font><Font name="System Bold" size="14"/></font>
+    </Label>
+    <TableView fx:id="topBooksTable" prefHeight="220">
+        <columns>
+            <TableColumn fx:id="topTitleCol" text="Title" prefWidth="320"/>
+            <TableColumn fx:id="topAuthorCol" text="Author" prefWidth="220"/>
+            <TableColumn fx:id="topCountCol" text="Issues" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <Label text="⚠ Defaulters (overdue members)">
+        <font><Font name="System Bold" size="14"/></font>
+    </Label>
+    <TableView fx:id="defaultersTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="defNameCol" text="Member" prefWidth="240"/>
+            <TableColumn fx:id="defMemberCol" text="Member No" prefWidth="140"/>
+            <TableColumn fx:id="defOverdueCol" text="Overdue Loans" prefWidth="140"/>
+            <TableColumn fx:id="defUnpaidCol" text="Unpaid Fines" prefWidth="140"/>
+        </columns>
+    </TableView>
+</VBox>

@@ -1,0 +1,5 @@
+package com.fahad.knowledge.web.dto;
+
+import jakarta.validation.constraints.NotNull;
+
+public record ReservationRequest(@NotNull Long bookId, @NotNull Long memberId) {}
